@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Esencia Mágica — Catálogo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --n0:#050505;--n1:#0D0D0D;--n2:#161616;--n3:#1F1F1F;--n4:#282828;--n5:#333;
+  --oro:#C9A84C;--oro2:#E2C36A;--oro3:#F0DFA0;
+  --gris:#777;--gris2:#444;--blanco:#FFF;
+  --b1:rgba(201,168,76,0.18);--b2:rgba(255,255,255,0.07);
+}
+body{font-family:'Inter',sans-serif;background:var(--n1);color:var(--blanco);min-height:100vh;}
+
+/* HEADER */
+header{
+  background:rgba(5,5,5,0.97);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--b1);padding:0 2rem;height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:300;gap:1rem;
+}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;
+  letter-spacing:0.22em;text-transform:uppercase;color:var(--oro2);text-decoration:none;flex-shrink:0;}
+.logo small{display:block;font-family:'Inter',sans-serif;font-size:0.44rem;
+  letter-spacing:0.55em;color:var(--gris);font-weight:400;text-transform:uppercase;margin-top:4px;}
+.hdr-right{display:flex;align-items:center;gap:0.6rem;}
+.btn-wa{background:#155d2e;color:#fff;border:none;padding:0.4rem 0.8rem;
+  font-size:0.7rem;font-weight:600;font-family:'Inter',sans-serif;
+  display:flex;align-items:center;gap:0.35rem;text-decoration:none;cursor:pointer;transition:background 0.2s;white-space:nowrap;}
+.btn-wa:hover{background:#1a7a3b;}
+.btn-ig{border:1px solid var(--b1);color:var(--gris);background:transparent;padding:0.4rem 0.8rem;
+  font-size:0.7rem;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:0.35rem;
+  text-decoration:none;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.btn-ig:hover{border-color:var(--oro);color:var(--oro2);}
+.btn-cart{background:transparent;color:var(--oro2);border:1px solid var(--b1);padding:0.4rem 0.8rem;
+  font-size:0.7rem;font-family:'Inter',sans-serif;font-weight:500;
+  display:flex;align-items:center;gap:0.4rem;cursor:pointer;transition:border-color 0.2s;white-space:nowrap;}
+.btn-cart:hover{border-color:var(--oro);}
+.cart-badge{background:var(--oro);color:var(--n0);border-radius:50%;width:17px;height:17px;
+  display:flex;align-items:center;justify-content:center;font-size:0.62rem;font-weight:700;}
+
+/* HERO */
+.hero{background:var(--n0);border-bottom:1px solid var(--b1);padding:2.5rem 2rem 0;text-align:center;}
+.hero-eyebrow{font-size:0.58rem;letter-spacing:0.55em;text-transform:uppercase;color:var(--oro);font-weight:500;margin-bottom:1rem;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,4vw,3rem);
+  font-weight:300;letter-spacing:0.14em;color:var(--blanco);margin-bottom:0.4rem;}
+.hero h1 em{color:var(--oro2);font-style:italic;}
+.hero-sub{font-size:0.78rem;color:var(--gris);max-width:420px;margin:0 auto 1.8rem;line-height:1.8;}
+.btn-add-wrap{display:inline-flex;align-items:center;gap:0.8rem;
+  background:rgba(201,168,76,0.06);border:1px solid var(--b1);padding:0.7rem 1.2rem;
+  font-size:0.76rem;color:rgba(255,255,255,0.5);}
+.btn-add{background:var(--oro);color:var(--n0);border:none;padding:0.46rem 1rem;
+  font-size:0.72rem;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;
+  letter-spacing:0.06em;text-transform:uppercase;transition:background 0.2s;white-space:nowrap;}
+.btn-add:hover{background:var(--oro2);}
+
+/* CATEGORY BANNERS */
+.cat-banners{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px;}
+.cat-banner{position:relative;height:170px;overflow:hidden;cursor:pointer;
+  display:flex;align-items:flex-end;padding:1.4rem 1.6rem;border:2px solid transparent;transition:border-color 0.3s;}
+.cat-banner.active{border-color:var(--oro);}
+.cat-banner-bg{position:absolute;inset:0;background-size:cover;background-position:center;
+  filter:brightness(0.38);transition:transform 0.5s,filter 0.3s;}
+.cat-banner:hover .cat-banner-bg{transform:scale(1.05);filter:brightness(0.48);}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,transparent 60%);}
+.cat-label{position:relative;z-index:2;}
+.cat-label small{display:block;font-size:0.5rem;letter-spacing:0.5em;text-transform:uppercase;
+  color:var(--oro);margin-bottom:0.25rem;font-family:'Inter',sans-serif;}
+.cat-label span{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;
+  letter-spacing:0.18em;text-transform:uppercase;color:var(--blanco);}
+.cat-count{position:absolute;top:12px;right:14px;z-index:2;font-size:0.58rem;color:var(--oro3);letter-spacing:0.1em;}
+
+/* SEARCH */
+.search-bar{background:var(--n2);border-bottom:1px solid var(--b2);padding:0.75rem 2rem;
+  display:flex;align-items:center;gap:1rem;}
+.search-input{flex:1;background:var(--n3);border:1px solid var(--gris2);color:var(--blanco);
+  padding:0.48rem 0.85rem;font-size:0.8rem;font-family:'Inter',sans-serif;outline:none;
+  transition:border-color 0.2s;max-width:380px;}
+.search-input::placeholder{color:var(--gris);}
+.search-input:focus{border-color:var(--oro);}
+.search-lbl{font-size:0.68rem;color:var(--gris);letter-spacing:0.05em;}
+
+/* LOADING */
+.loading-overlay{
+  position:fixed;inset:0;background:rgba(5,5,5,0.92);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:500;gap:1rem;
+}
+.loading-overlay.hidden{display:none;}
+.spinner{width:36px;height:36px;border:2px solid var(--b1);border-top-color:var(--oro);
+  border-radius:50%;animation:spin 0.8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-txt{font-size:0.78rem;color:var(--gris);letter-spacing:0.1em;}
+
+/* MAIN */
+.main-wrap{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 285px;align-items:start;}
+.products-section{padding:1.6rem 1.4rem 4rem 2rem;}
+.sec-hdr{display:flex;align-items:baseline;justify-content:space-between;
+  margin-bottom:1.3rem;padding-bottom:0.7rem;border-bottom:1px solid var(--b2);}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:300;
+  letter-spacing:0.18em;text-transform:uppercase;color:var(--oro2);}
+.sec-count{font-size:0.66rem;color:var(--gris);letter-spacing:0.1em;}
+
+/* GRID */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1px;background:var(--n4);}
+.pcard{background:var(--n1);position:relative;overflow:hidden;display:flex;flex-direction:column;transition:background 0.2s;}
+.pcard:hover{background:var(--n2);}
+.pcard-img{width:100%;aspect-ratio:2/3;background:var(--n2);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+.pcard-img img{width:100%;height:100%;object-fit:contain;padding:12px;transition:transform 0.5s;}
+.pcard:hover .pcard-img img{transform:scale(1.06);}
+.pcard-emoji{font-size:3rem;opacity:0.15;color:var(--oro);}
+.pcard-badge{position:absolute;top:0;left:0;background:var(--oro);color:var(--n0);
+  font-size:0.5rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:3px 7px;}
+.pcard-del{position:absolute;top:7px;right:7px;width:22px;height:22px;border-radius:50%;
+  border:none;background:rgba(0,0,0,0.75);color:rgba(255,80,80,0.8);font-size:0.65rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity 0.2s;z-index:3;}
+.pcard:hover .pcard-del{opacity:1;}
+.pcard-del:hover{background:rgba(192,57,43,0.9);color:#fff;}
+.pcard-body{padding:0.7rem 0.8rem 0.85rem;flex:1;display:flex;flex-direction:column;}
+.pcard-name{font-family:'Cormorant Garamond',serif;font-size:0.9rem;font-weight:400;
+  letter-spacing:0.04em;color:var(--blanco);margin-bottom:0.08rem;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pcard-brand{font-size:0.56rem;color:var(--gris);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.6rem;}
+
+/* OZ */
+.oz-sel{display:flex;gap:3px;margin-bottom:0.5rem;}
+.oz-btn{flex:1;padding:0.26rem 0;background:transparent;border:1px solid var(--gris2);
+  color:var(--gris);font-size:0.63rem;font-family:'Inter',sans-serif;font-weight:500;
+  cursor:pointer;letter-spacing:0.04em;transition:all 0.15s;}
+.oz-btn:hover{border-color:var(--oro);color:var(--oro2);}
+.oz-btn.active{background:var(--n3);border-color:var(--oro);color:var(--oro2);}
+
+/* QTY */
+.pcard-actions{display:flex;gap:5px;align-items:center;margin-top:auto;}
+.qty-row{display:flex;align-items:center;gap:3px;}
+.qty-btn{width:24px;height:24px;border:1px solid var(--gris2);background:transparent;
+  color:var(--blanco);font-size:0.95rem;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;transition:border-color 0.15s;flex-shrink:0;}
+.qty-btn:hover{border-color:var(--oro);}
+.qty-num{font-size:0.76rem;min-width:18px;text-align:center;}
+.btn-pedir{flex:1;background:var(--oro);color:var(--n0);border:none;padding:0.34rem 0.4rem;
+  font-size:0.63rem;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;
+  letter-spacing:0.06em;text-transform:uppercase;transition:background 0.15s;}
+.btn-pedir:hover{background:var(--oro2);}
+
+/* EMPTY */
+.empty-state{grid-column:1/-1;text-align:center;padding:5rem 2rem;color:var(--gris);}
+.empty-state .ico{font-size:2rem;opacity:0.1;display:block;margin-bottom:1rem;color:var(--oro);}
+
+/* CART */
+.cart-panel{background:var(--n0);border-left:1px solid var(--b2);
+  min-height:calc(100vh - 64px);padding:1.3rem 1rem;
+  position:sticky;top:64px;max-height:calc(100vh - 64px);overflow-y:auto;}
+.cart-ttl{font-family:'Cormorant Garamond',serif;font-size:0.88rem;font-weight:300;
+  letter-spacing:0.22em;text-transform:uppercase;color:var(--oro2);
+  padding-bottom:0.75rem;border-bottom:1px solid var(--b2);margin-bottom:1rem;}
+.cart-empty{text-align:center;padding:2rem 0;color:var(--gris);font-size:0.76rem;line-height:1.8;}
+.cart-empty .ico{font-size:1.8rem;opacity:0.12;display:block;margin-bottom:0.5rem;color:var(--oro);}
+.cart-items{list-style:none;}
+.ci{display:flex;align-items:center;gap:0.55rem;padding:0.55rem 0;border-bottom:1px solid var(--b2);}
+.ci-thumb{width:34px;height:34px;background:var(--n3);border:1px solid var(--b2);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.ci-thumb img{width:100%;height:100%;object-fit:contain;padding:2px;}
+.ci-info{flex:1;min-width:0;}
+.ci-name{font-size:0.74rem;color:var(--blanco);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ci-sub{font-size:0.62rem;color:var(--gris);margin-top:2px;}
+.ci-rm{background:none;border:none;cursor:pointer;color:var(--gris);font-size:0.8rem;padding:3px;transition:color 0.15s;flex-shrink:0;}
+.ci-rm:hover{color:#e74c3c;}
+.cart-footer{margin-top:1rem;}
+.btn-checkout{width:100%;background:var(--oro);color:var(--n0);border:none;padding:0.72rem;
+  font-size:0.76rem;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;
+  letter-spacing:0.1em;text-transform:uppercase;transition:background 0.2s;}
+.btn-checkout:hover{background:var(--oro2);}
+.cart-note{margin-top:0.55rem;font-size:0.64rem;color:var(--gris);text-align:center;line-height:1.6;}
+.cart-note a{color:var(--oro);text-decoration:none;}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);
+  z-index:400;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--n2);border:1px solid var(--b1);width:100%;max-width:490px;
+  max-height:92vh;overflow-y:auto;padding:1.8rem;animation:mIn 0.2s ease;}
+@keyframes mIn{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-ttl{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:300;
+  letter-spacing:0.1em;color:var(--oro2);margin-bottom:1.3rem;}
+.fg{margin-bottom:0.85rem;}
+.fg label{display:block;font-size:0.6rem;font-weight:600;color:var(--gris);
+  text-transform:uppercase;letter-spacing:0.12em;margin-bottom:0.28rem;}
+.fg input,.fg textarea{width:100%;background:var(--n3);border:1px solid var(--gris2);
+  color:var(--blanco);padding:0.52rem 0.78rem;font-size:0.84rem;font-family:'Inter',sans-serif;
+  outline:none;transition:border-color 0.2s;}
+.fg input:focus,.fg textarea:focus{border-color:var(--oro);}
+.fg textarea{resize:vertical;min-height:52px;}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;}
+
+/* UPLOAD FOTO */
+.upload-area{border:1px dashed var(--gris2);background:var(--n3);min-height:270px;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  cursor:pointer;position:relative;overflow:hidden;transition:border-color 0.2s;}
+.upload-area:hover{border-color:var(--oro);}
+.upload-area input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;border:none;background:none;padding:0;}
+.upload-ico{font-size:2.3rem;opacity:0.18;color:var(--oro);margin-bottom:0.5rem;}
+.upload-txt{font-size:0.76rem;color:var(--gris);text-align:center;line-height:1.6;}
+.upload-txt strong{color:var(--oro2);}
+.upload-progress{width:80%;height:3px;background:var(--n4);margin-top:0.8rem;display:none;}
+.upload-progress-bar{height:100%;background:var(--oro);width:0%;transition:width 0.3s;}
+.photo-prev{width:100%;height:100%;min-height:270px;object-fit:contain;display:none;padding:12px;background:var(--n3);}
+.change-btn{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,0.82);
+  color:var(--oro2);border:1px solid var(--b1);padding:0.26rem 0.65rem;
+  font-size:0.64rem;cursor:pointer;display:none;font-family:'Inter',sans-serif;letter-spacing:0.06em;}
+
+/* OZ CHECKS */
+.oz-checks{display:flex;gap:0.45rem;margin-top:0.28rem;}
+.oz-chk{flex:1;text-align:center;padding:0.42rem;border:1px solid var(--gris2);
+  cursor:pointer;font-size:0.7rem;color:var(--gris);transition:all 0.15s;user-select:none;}
+.oz-chk.sel{border-color:var(--oro);color:var(--oro2);background:var(--n4);}
+.oz-chk input{display:none;}
+
+/* CAT BTNS */
+.cat-btns{display:flex;gap:0.45rem;margin-top:0.28rem;}
+.cat-btn{flex:1;padding:0.48rem;border:1px solid var(--gris2);background:transparent;
+  color:var(--gris);font-family:'Inter',sans-serif;font-size:0.76rem;font-weight:500;
+  cursor:pointer;transition:all 0.15s;}
+.cat-btn.active{border-color:var(--oro);color:var(--oro2);background:var(--n4);}
+
+.modal-actions{display:flex;gap:0.65rem;margin-top:1.3rem;}
+.btn-cancel{flex:1;background:transparent;color:var(--gris);border:1px solid var(--gris2);
+  padding:0.62rem;font-size:0.78rem;font-family:'Inter',sans-serif;cursor:pointer;transition:border-color 0.2s;}
+.btn-cancel:hover{border-color:var(--gris);}
+.btn-save{flex:2;background:var(--oro);color:var(--n0);border:none;padding:0.62rem;
+  font-size:0.8rem;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;
+  letter-spacing:0.08em;text-transform:uppercase;transition:background 0.2s;}
+.btn-save:hover{background:var(--oro2);}
+.btn-save:disabled{opacity:0.5;cursor:not-allowed;}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(70px);
+  background:var(--n3);color:var(--oro3);border:1px solid var(--b1);
+  padding:0.52rem 1.2rem;font-size:0.76rem;letter-spacing:0.04em;z-index:600;
+  transition:transform 0.28s ease;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+footer{background:var(--n0);border-top:1px solid var(--b1);text-align:center;
+  padding:1.4rem;font-size:0.68rem;color:var(--gris);letter-spacing:0.06em;}
+footer strong{color:var(--oro2);}
+footer a{color:var(--oro);text-decoration:none;}
+
+@media(max-width:768px){
+  .main-wrap{grid-template-columns:1fr;}
+  .cart-panel{position:static;min-height:auto;border-left:none;border-top:1px solid var(--b2);}
+  header{padding:0 1rem;}
+  .search-bar{padding:0.65rem 1rem;}
+  .products-section{padding:1.2rem 0.7rem 3rem;}
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));}
+}
+@media(max-width:480px){
+  .pgrid{grid-template-columns:repeat(2,1fr);}
+  .btn-ig span,.btn-wa span{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-txt">Cargando catálogo...</div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#">Esencia Mágica<small>Perfumería · Catálogo</small></a>
+  <div class="hdr-right">
+    <a class="btn-wa" href="https://wa.me/1234567890" target="_blank">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a class="btn-ig" href="https://instagram.com/esenciamagica" target="_blank">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+      <span>Instagram</span>
+    </a>
+    <button class="btn-cart" onclick="scrollCart()">
+      ◈ Pedido <span class="cart-badge" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Fragancias Exclusivas</p>
+  <h1><em>Esencia Mágica</em></h1>
+  <p class="hero-sub">Explora nuestra colección. Selecciona el tamaño en onzas y la cantidad que deseas.</p>
+  <div class="btn-add-wrap">
+    <span>¿Tienes una fragancia nueva?</span>
+    <button class="btn-add" onclick="openModal()">+ Agregar al catálogo</button>
+  </div>
+  <div class="cat-banners">
+    <div class="cat-banner active" id="banner-mujer" onclick="setCategory('mujer')">
+      <div class="cat-banner-bg" style="background-image:url('https://images.unsplash.com/photo-1541643600914-78b084683702?w=800&q=70')"></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-label"><small>Colección</small><span>Mujer</span></div>
+      <div class="cat-count" id="cnt-mujer"></div>
+    </div>
+    <div class="cat-banner" id="banner-hombre" onclick="setCategory('hombre')">
+      <div class="cat-banner-bg" style="background-image:url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=800&q=70')"></div>
+      <div class="cat-overlay"></div>
+      <div class="cat-label"><small>Colección</small><span>Hombre</span></div>
+      <div class="cat-count" id="cnt-hombre"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-bar">
+  <input class="search-input" type="text" id="searchInput" placeholder="Buscar fragancia o marca..." oninput="renderProducts()">
+  <span class="search-lbl" id="searchLbl"></span>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+  <section class="products-section">
+    <div class="sec-hdr">
+      <span class="sec-title" id="secTitle">Colección Mujer</span>
+      <span class="sec-count" id="secCount"></span>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+  </section>
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-ttl">Tu pedido</div>
+    <div id="cartContent"></div>
+  </aside>
+</div>
+
+<footer><p>© 2025 <strong>Esencia Mágica</strong> &nbsp;·&nbsp; <a href="https://instagram.com/esenciamagica" target="_blank">@esenciamagica</a></p></footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-ttl">Nueva Fragancia</div>
+    <div class="fg">
+      <label>Foto del perfume</label>
+      <div class="upload-area" id="uploadArea">
+        <input type="file" id="photoInput" accept="image/*" onchange="handlePhoto(event)">
+        <div class="upload-ico">◈</div>
+        <p class="upload-txt"><strong>Haz clic</strong> o arrastra la imagen<br><span style="font-size:0.68rem;opacity:0.6">JPG · PNG · WEBP</span></p>
+        <div class="upload-progress" id="uploadProgress"><div class="upload-progress-bar" id="progressBar"></div></div>
+        <img class="photo-prev" id="photoPrev" alt="preview">
+        <button type="button" class="change-btn" id="changeBtn" onclick="changePhoto(event)">Cambiar foto</button>
+      </div>
+    </div>
+    <div class="fg">
+      <label>Nombre del perfume</label>
+      <input type="text" id="newName" placeholder="Ej: 212 Sexy Women">
+    </div>
+    <div class="fg">
+      <label>Marca (opcional)</label>
+      <input type="text" id="newBrand" placeholder="Ej: Carolina Herrera">
+    </div>
+    <div class="fg">
+      <label>Descripción (opcional)</label>
+      <textarea id="newDesc" placeholder="Notas olfativas..."></textarea>
+    </div>
+    <div class="fg">
+      <label>Tamaños disponibles</label>
+      <div class="oz-checks">
+        <label class="oz-chk" id="lbl1" onclick="toggleOz(1)"><input type="checkbox" id="oz1"> 1 oz</label>
+        <label class="oz-chk sel" id="lbl2" onclick="toggleOz(2)"><input type="checkbox" id="oz2" checked> 2 oz</label>
+        <label class="oz-chk" id="lbl3" onclick="toggleOz(3)"><input type="checkbox" id="oz3"> 3 oz</label>
+      </div>
+    </div>
+    <div class="fg-row">
+      <div class="fg">
+        <label>Etiqueta (opcional)</label>
+        <input type="text" id="newBadge" placeholder="Nuevo, Oferta…">
+      </div>
+      <div class="fg">
+        <label>Categoría</label>
+        <div class="cat-btns">
+          <button type="button" class="cat-btn active" id="catMujer" onclick="selCat('mujer')">🌸 Mujer</button>
+          <button type="button" class="cat-btn" id="catHombre" onclick="selCat('hombre')">🌊 Hombre</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-save" id="btnSave" onclick="saveProduct()">Guardar Fragancia</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- FIREBASE + CLOUDINARY -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, getDocs, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB0K3b982lsc9v3z7O0mxpB6ZhN1d2VJPY",
+  authDomain: "esencia-magica.firebaseapp.com",
+  projectId: "esencia-magica",
+  storageBucket: "esencia-magica.firebasestorage.app",
+  messagingSenderId: "135027593606",
+  appId: "1:135027593606:web:a2fbe00e53ab8236101c07"
+};
+
+const CLOUD_NAME = 'tlh3dzll';
+const UPLOAD_PRESET = 'ml_default';
+const WA = '1234567890';
+const IG = 'esenciamagica';
+
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+const colRef = collection(db, 'productos');
+
+let products = [];
+let cart     = {};
+let qtys     = {};
+let selOz    = {};
+let curCat   = 'mujer';
+let modalCat = 'mujer';
+let selPhotoUrl = null;
+let oz1on=false, oz2on=true, oz3on=false;
+
+// ── CARGAR EN TIEMPO REAL ──
+function initRealtime() {
+  onSnapshot(colRef, (snap) => {
+    products = snap.docs.map(d => ({firestoreId: d.id, ...d.data()}));
+    updateCounts();
+    renderProducts();
+    document.getElementById('loadingOverlay').classList.add('hidden');
+  }, (err) => {
+    console.error(err);
+    toast('⚠️ Error al conectar con la base de datos');
+    document.getElementById('loadingOverlay').classList.add('hidden');
+  });
+}
+
+function updateCounts() {
+  const nm = products.filter(p=>(p.cat||'mujer')==='mujer').length;
+  const nh = products.filter(p=>(p.cat||'mujer')==='hombre').length;
+  document.getElementById('cnt-mujer').textContent  = nm ? nm+' fragancias' : '';
+  document.getElementById('cnt-hombre').textContent = nh ? nh+' fragancias' : '';
+}
+
+// ── CATEGORÍAS ──
+window.setCategory = function(cat) {
+  curCat = cat;
+  document.getElementById('searchInput').value = '';
+  ['mujer','hombre'].forEach(c => document.getElementById('banner-'+c).classList.toggle('active', c===cat));
+  document.getElementById('secTitle').textContent = cat==='mujer' ? 'Colección Mujer' : 'Colección Hombre';
+  renderProducts();
+};
+
+window.selCat = function(cat) {
+  modalCat = cat;
+  document.getElementById('catMujer').classList.toggle('active', cat==='mujer');
+  document.getElementById('catHombre').classList.toggle('active', cat==='hombre');
+};
+
+// ── OZ ──
+window.toggleOz = function(oz) {
+  if(oz===1){oz1on=!oz1on;document.getElementById('lbl1').classList.toggle('sel',oz1on);}
+  if(oz===2){oz2on=!oz2on;document.getElementById('lbl2').classList.toggle('sel',oz2on);}
+  if(oz===3){oz3on=!oz3on;document.getElementById('lbl3').classList.toggle('sel',oz3on);}
+};
+
+window.selectOz = function(id, oz) {
+  selOz[id] = oz;
+  document.querySelectorAll(`#card-${id} .oz-btn`).forEach(b => b.classList.toggle('active', parseInt(b.dataset.oz)===oz));
+};
+
+// ── RENDER ──
+function renderProducts() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  let list = products.filter(p => (p.cat||'mujer')===curCat);
+  if(q) list = list.filter(p =>
+    p.name.toLowerCase().includes(q) ||
+    (p.brand||'').toLowerCase().includes(q) ||
+    (p.desc||'').toLowerCase().includes(q)
+  );
+  document.getElementById('secCount').textContent = list.length + ' fragancias';
+  document.getElementById('searchLbl').textContent = q ? `${list.length} resultado${list.length!==1?'s':''} para "${q}"` : '';
+
+  if(!list.length) {
+    document.getElementById('pgrid').innerHTML =
+      `<div class="empty-state"><span class="ico">◈</span><p>${q ? 'Sin resultados para "'+q+'"' : 'Sin fragancias. ¡Agrega la primera!'}</p></div>`;
+    return;
+  }
+
+  document.getElementById('pgrid').innerHTML = list.map(p => {
+    const id = p.firestoreId;
+    const qty = qtys[id] || 1;
+    const curOz = selOz[id] || (p.sizes && p.sizes[0]) || 2;
+    const imgHtml = p.photoUrl
+      ? `<img src="${p.photoUrl}" alt="${p.name}">`
+      : `<span class="pcard-emoji">◈</span>`;
+    const ozHtml = (p.sizes||[2]).map(oz =>
+      `<button class="oz-btn${oz===curOz?' active':''}" data-oz="${oz}" onclick="selectOz('${id}',${oz})">${oz} oz</button>`
+    ).join('');
+    return `
+    <div class="pcard" id="card-${id}">
+      <div class="pcard-img">
+        ${imgHtml}
+        ${p.badge?`<span class="pcard-badge">${p.badge}</span>`:''}
+        <button class="pcard-del" onclick="delProduct('${id}')">✕</button>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name" title="${p.name}">${p.name}</div>
+        <div class="pcard-brand">${p.brand||'&nbsp;'}</div>
+        <div class="oz-sel">${ozHtml}</div>
+        <div class="pcard-actions">
+          <div class="qty-row">
+            <button class="qty-btn" onclick="chgQty('${id}',-1)">−</button>
+            <span class="qty-num" id="qty-${id}">${qty}</span>
+            <button class="qty-btn" onclick="chgQty('${id}',+1)">+</button>
+          </div>
+          <button class="btn-pedir" onclick="addCart('${id}')">Pedir</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── ELIMINAR ──
+window.delProduct = async function(id) {
+  if(!confirm('¿Eliminar esta fragancia del catálogo?')) return;
+  try {
+    await deleteDoc(doc(db, 'productos', id));
+    Object.keys(cart).filter(k=>k.startsWith(id+'_')).forEach(k=>delete cart[k]);
+    renderCart();
+    toast('Fragancia eliminada');
+  } catch(e) { toast('⚠️ Error al eliminar'); }
+};
+
+// ── QTY ──
+window.chgQty = function(id, d) {
+  qtys[id] = Math.max(1, (qtys[id]||1)+d);
+  const el = document.getElementById('qty-'+id);
+  if(el) el.textContent = qtys[id];
+};
+
+// ── CARRITO ──
+window.addCart = function(id) {
+  const p = products.find(x => x.firestoreId===id);
+  if(!p) return;
+  const oz = selOz[id] || (p.sizes && p.sizes[0]) || 2;
+  const qty = qtys[id] || 1;
+  const key = `${id}_${oz}`;
+  if(!cart[key]) cart[key] = {product:p, qty:0, oz};
+  cart[key].qty += qty;
+  renderCart();
+  toast(`✓ ${qty} × ${p.name} · ${oz} oz`);
+};
+
+window.removeCart = function(key) { delete cart[key]; renderCart(); };
+
+function renderCart() {
+  const items = Object.entries(cart).map(([k,v]) => ({key:k,...v}));
+  const count = items.reduce((s,i) => s+i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const box = document.getElementById('cartContent');
+  if(!items.length) {
+    box.innerHTML = `<div class="cart-empty"><span class="ico">◈</span>Tu pedido está vacío.<br>Selecciona fragancias para comenzar.</div>`;
+    return;
+  }
+  box.innerHTML = `
+    <ul class="cart-items">
+      ${items.map(i => {
+        const thumb = i.product.photoUrl ? `<img src="${i.product.photoUrl}" alt="${i.product.name}">` : '◈';
+        return `
+        <li class="ci">
+          <div class="ci-thumb">${thumb}</div>
+          <div class="ci-info">
+            <div class="ci-name">${i.product.name}</div>
+            <div class="ci-sub">${i.qty} unidad · ${i.oz} oz</div>
+          </div>
+          <button class="ci-rm" onclick="removeCart('${i.key}')">✕</button>
+        </li>`;
+      }).join('')}
+    </ul>
+    <div class="cart-footer">
+      <button class="btn-checkout" onclick="checkout()">Confirmar por WhatsApp</button>
+      <p class="cart-note">Te enviaremos a <a href="https://wa.me/${WA}" target="_blank">WhatsApp</a> con el detalle</p>
+    </div>`;
+}
+
+window.scrollCart = function() { document.getElementById('cartPanel').scrollIntoView({behavior:'smooth'}); };
+
+window.checkout = function() {
+  const items = Object.values(cart);
+  if(!items.length) return;
+  const msg = '¡Hola! Quiero hacer un pedido en Esencia Mágica 🌸\n\n' +
+    items.map(i => `• ${i.qty}x ${i.product.name}${i.product.brand?' — '+i.product.brand:''} (${i.oz} oz)`).join('\n') +
+    '\n\n¿Me confirman disponibilidad?';
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+  toast('✓ Abriendo WhatsApp');
+  cart = {};
+  setTimeout(renderCart, 1500);
+};
+
+// ── MODAL ──
+window.openModal = function() {
+  selPhotoUrl = null; modalCat = curCat;
+  oz1on=false; oz2on=true; oz3on=false;
+  ['newName','newBrand','newDesc','newBadge'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('lbl1').classList.remove('sel');
+  document.getElementById('lbl2').classList.add('sel');
+  document.getElementById('lbl3').classList.remove('sel');
+  document.getElementById('photoInput').value = '';
+  document.getElementById('photoPrev').style.display = 'none';
+  document.getElementById('changeBtn').style.display = 'none';
+  document.getElementById('uploadProgress').style.display = 'none';
+  document.getElementById('progressBar').style.width = '0%';
+  const area = document.getElementById('uploadArea');
+  area.querySelector('.upload-ico').style.display = 'block';
+  area.querySelector('.upload-txt').style.display = 'block';
+  document.getElementById('catMujer').classList.toggle('active', modalCat==='mujer');
+  document.getElementById('catHombre').classList.toggle('active', modalCat==='hombre');
+  document.getElementById('btnSave').disabled = false;
+  document.getElementById('modalOverlay').classList.add('open');
+};
+
+window.closeModal = function() { document.getElementById('modalOverlay').classList.remove('open'); };
+
+window.handlePhoto = async function(ev) {
+  const file = ev.target.files[0];
+  if(!file) return;
+
+  // Mostrar preview local inmediato
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const prev = document.getElementById('photoPrev');
+    prev.src = e.target.result;
+    prev.style.display = 'block';
+    document.getElementById('changeBtn').style.display = 'block';
+    document.getElementById('uploadArea').querySelector('.upload-ico').style.display = 'none';
+    document.getElementById('uploadArea').querySelector('.upload-txt').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+
+  // Subir a Cloudinary
+  document.getElementById('uploadProgress').style.display = 'block';
+  document.getElementById('btnSave').disabled = true;
+  toast('⏳ Subiendo foto...');
+
+  try {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('upload_preset', UPLOAD_PRESET);
+    formData.append('folder', 'esencia-magica');
+
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
+      method: 'POST',
+      body: formData
+    });
+    const data = await res.json();
+    if(data.secure_url) {
+      selPhotoUrl = data.secure_url;
+      document.getElementById('progressBar').style.width = '100%';
+      document.getElementById('btnSave').disabled = false;
+      toast('✓ Foto subida correctamente');
+    } else {
+      throw new Error('Sin URL');
+    }
+  } catch(e) {
+    toast('⚠️ Error al subir foto. Intenta de nuevo.');
+    document.getElementById('btnSave').disabled = false;
+  }
+};
+
+window.changePhoto = function(e) { e.stopPropagation(); document.getElementById('photoInput').click(); };
+
+window.saveProduct = async function() {
+  const name  = document.getElementById('newName').value.trim();
+  const brand = document.getElementById('newBrand').value.trim();
+  const desc  = document.getElementById('newDesc').value.trim();
+  const badge = document.getElementById('newBadge').value.trim();
+  const sizes = [];
+  if(oz1on) sizes.push(1);
+  if(oz2on) sizes.push(2);
+  if(oz3on) sizes.push(3);
+
+  if(!name)         { alert('Ingresa el nombre de la fragancia.'); return; }
+  if(!sizes.length) { alert('Selecciona al menos un tamaño.'); return; }
+
+  const btnSave = document.getElementById('btnSave');
+  btnSave.disabled = true;
+  btnSave.textContent = 'Guardando...';
+
+  try {
+    await addDoc(colRef, {
+      name, brand, desc: desc||'Fragancia exclusiva.',
+      sizes, badge, cat: modalCat,
+      photoUrl: selPhotoUrl || null,
+      createdAt: Date.now()
+    });
+    closeModal();
+    toast(`✓ "${name}" agregada al catálogo`);
+  } catch(e) {
+    toast('⚠️ Error al guardar. Intenta de nuevo.');
+  } finally {
+    btnSave.disabled = false;
+    btnSave.textContent = 'Guardar Fragancia';
+  }
+};
+
+// ── TOAST ──
+window.toast = function(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+};
+
+// ── INIT ──
+document.getElementById('modalOverlay').addEventListener('click', function(e) { if(e.target===this) closeModal(); });
+initRealtime();
+</script>
+</body>
+</html>
